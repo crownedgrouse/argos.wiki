@@ -1,0 +1,89 @@
+# Decoding
+
+## Exported functions
+
+* `argos:decode/1` 
+```erlang
+argos:decode(binary() | list() | atom()) -> term() | no_return()
+```
+* `argos:decode/2`
+```erlang
+argos:decode(binary() | list() | atom(), Options) -> term() | no_return() | {ok, Term} | {error, Reason}
+```
+* `argos:decode_file/1`
+* `argos:decode_file/2`
+Same than 'decode/x'. POSIX error code returned on file access error.
+
+## Options
+Arity 2 functions accept a property list of `{key, Value}` tuples.
+
+**Key**          | **Value type**| **Value**                             | **Comment**
+-----------------|---------------|---------------------------------------|---------------------------------
+`mode`           | `atom()`      | `struct`, `proplist`, `map`, `record` | Output mode. `struct` default.
+`return`         | `atom()`      | `tuple`                               | Return mode.
+`to`             | `list()`      | Path to non existing or empty file    | Export Record definitions to file.
+`records`        | `[{atom(), [atom(), ...]},...]`  | `[{RecName, RecFields}, ...]` | (List of) Record definitions               
+`records`        | `[atom(), ...]` | Module name(s) where record(s) declared    | Extract record info from (list of) module (slower)
+`binary`         | `atom()`      | `k`, `v`, `kv`                        | Return respectively keys, values or both as binary
+`aliases`        | See `records` | See `records`                         | Same than `records` but (dumpable) argonaut modules will be created
+
+When using `records`, argonaut modules are not created when a match is found between declaration and data. 
+When using `aliases` instead, the argonaut modules helpers will be created and can be dumped on disk also.
+
+## Data Input
+
+`argos:decode/x` functions can accept binary, string and even atom data to decode. 
+
+Tip : it is worth noting that using atom in Erlang shell is easier than using string or binary for character escaping . For your mental health, use atoms in the shell for short JSON statements ! 
+
+Note : As OTP `json` library require binary, atom or list will be converted first before anything done. 
+
+```erlang
+1> argos:decode('["a","b\\""]').              % Atom (but limited to 255 characters !)
+[<<"a">>,<<"b\"">>]
+2> argos:decode(<<"[\"a\",\"b\\\"\"]">>).     % Binary
+[<<"a">>,<<"b\"">>]
+3> argos:decode("[\"a\",\"b\\\"\"]").         % String
+[<<"a">>,<<"b\"">>]
+```
+
+## Return value
+### `decode` functions
+By default, returns Erlang term on success, or throw `{Line, Reason}` exception on error.
+
+Using option `{return, tuple}` let return `{ok, Term}` or `{error, {Line, Reason}}`.
+
+```erlang
+% Success
+1> argos:decode('{"ab": "cd"}').    
+[{<<"ab">>,<<"cd">>}]
+2> argos:decode('{"ab": "cd"}', [{return, tuple}]).
+{ok,[{<<"ab">>,<<"cd">>}]}
+3> argos:decode('{"ab": "cd"}', [{return, tuple}, {mode, map}, {binary, k}]).
+{ok,#{<<"ab">> => "cd"}}
+4> argos:decode('{"ab": "cd"}', [{return, tuple}, {mode, map}, {binary, v}]).
+{ok,#{ab => <<"cd">>}}
+5> argos:decode('{"ab": "cd"}', [{return, tuple}, {mode, map}, {binary, kv}]).
+{ok,#{<<"ab">> => <<"cd">>}}
+
+```
+```erlang
+% Error returned is `json` error
+1> json:decode(<<"{\"ab\": \"cd\"">>).
+** exception error: unexpected_end
+     in function  json:decode/1 (json.erl, line 888)
+2> jason:decode('{"ab": "cd"', [{return, tuple}]).
+{error,unexpected_end}
+```
+### `decode_file` functions
+
+Same than `decode` functions, but POSIX atom error returned instead `{Line, Reason}` on IO errors.
+
+```erlang
+1> argos:decode_file("/tmp/notfound").         
+** exception throw: enoent
+     in function  argos:decode_file/2 (src/argos.erl, line xxx)
+ 
+2> argos:decode_file("/tmp/notfound", [{return, tuple}]).         
+{error,enoent}
+```
