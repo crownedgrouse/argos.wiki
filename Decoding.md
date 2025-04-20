@@ -12,9 +12,10 @@ argos:decode(binary() | list() | atom())
 argos:decode(binary() | list() | atom(), Options) 
    -> term() | no_return() | {ok, Term} | {error, Reason} | {error, Reason, Stack}
 ```
-* `argos:decode_file/1`
-* `argos:decode_file/2`
-Same than 'decode/x'. POSIX error code returned on file access error.
+* `argos:decode_file/1` : Same than `decode/1`.
+* `argos:decode_file/2` : Same than `decode/2`.
+
+ POSIX error code returned on file access error.
 
 ## Options
 Arity 2 functions accept a property list of `{key, Value}` tuples.
