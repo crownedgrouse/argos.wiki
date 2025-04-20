@@ -17,15 +17,15 @@ Same than 'decode/x'. POSIX error code returned on file access error.
 ## Options
 Arity 2 functions accept a property list of `{key, Value}` tuples.
 
-**Key**          | **Value type**| **Value**                             | **Comment**
------------------|---------------|---------------------------------------|---------------------------------
-`mode`           | `atom()`      | `struct`, `proplist`, `map`, `record` | Output mode. `struct` default.
-`return`         | `atom()`      | `tuple`                               | Return mode.
-`to`             | `list()`      | Path to non existing or empty file    | Export Record definitions to file.
+**Key**          | **Value type**| **Value**                                        | **Comment**
+-----------------|---------------|--------------------------------------------------|---------------------------------
+`mode`           | `atom()`      | `otp`, `struct`, `proplist`, `map`, `record`     | Output mode. `otp` by default.
+`return`         | `atom()`      | `tuple`, `stack`                                 | Return mode.
+`to`             | `list()`      | Path to non existing or empty file               | Export Record definitions to file.
 `records`        | `[{atom(), [atom(), ...]},...]`  | `[{RecName, RecFields}, ...]` | (List of) Record definitions               
-`records`        | `[atom(), ...]` | Module name(s) where record(s) declared    | Extract record info from (list of) module (slower)
-`binary`         | `atom()`      | `k`, `v`, `kv`                        | Return respectively keys, values or both as binary
-`aliases`        | See `records` | See `records`                         | Same than `records` but (dumpable) argonaut modules will be created
+`records`        | `[atom(), ...]` | Module name(s) where record(s) declared        | Extract record info from (list of) module (slower)
+`binary`         | `atom()`      | `k`, `v`, `kv`                                   | Return respectively keys, values or both as binary
+`aliases`        | See `records` | See `records`                                    | Same than `records` but (dumpable) argonaut modules will be created
 
 When using `records`, argonaut modules are not created when a match is found between declaration and data. 
 When using `aliases` instead, the argonaut modules helpers will be created and can be dumped on disk also.
@@ -49,9 +49,11 @@ Note : As OTP `json` library require binary, atom or list will be converted firs
 
 ## Return value
 ### `decode` functions
-By default, returns Erlang term on success, or throw `{Line, Reason}` exception on error.
+By default, returns Erlang term on success, or throw `{error, Reason}` exception on error.
 
-Using option `{return, tuple}` let return `{ok, Term}` or `{error, {Line, Reason}}`.
+Using option `{return, tuple}` let return `{ok, Term}` or `{error, Reason}`.
+
+Using option `{return, stack}` let return `{ok, Term}` or `{error, Reason, Stack}` (to be used for debugging purpose only).
 
 ```erlang
 % Success
