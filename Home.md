@@ -17,6 +17,17 @@ you ad-hoc modules to handle records. Even with deeply nested JSON objects.
 
 Some important things are to be known before using `argos`. Please read carefully below chapters.
 
+## Mode
+Mode is driving `argos` general behavior for decoding. 
+
+Mode is an atom among `otp`, `struct`, `map`, `proplist` and `record` to be passed in tuple `{mode, ...}` in options.
+
+- `otp` : Special and default value if no mode set. `argos` will behave like `json` OTP library (maps and keys and values as binaries). `binary` option will be ignored with such mode.
+- `struct` : Decode JSON as tuples of key/value (binary data).
+- `map` : Decode JSON as maps.
+- `proplist` : Decode JSON as proplist.
+- `record` :  Decode JSON as records.
+
 ## Keys and values handling
 
 ### Keys
