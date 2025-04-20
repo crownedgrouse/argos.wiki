@@ -3,7 +3,7 @@
 
 ## Preamble
 
-On contrary to its deprecated predecessor `jason`, `argos` do not implement any JSON parser and use the `json` library supplied by `Erlang/OTP` since 27.0.
+On contrary to its deprecated predecessor `jason` (in addition to be confusing with Elixir eponym library), `argos` do not implement any JSON parser and use the `json` library supplied by `Erlang/OTP` since 27.0.
 
 * `argos`'s bias is to be able to [encode and decode records at runtime](https://github.com/crownedgrouse/jason/wiki/Records),
 without any code manipulation at compile time.
