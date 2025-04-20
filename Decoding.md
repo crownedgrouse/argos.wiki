@@ -4,11 +4,13 @@
 
 * `argos:decode/1` 
 ```erlang
-argos:decode(binary() | list() | atom()) -> term() | no_return()
+argos:decode(binary() | list() | atom()) 
+   -> term() | no_return()
 ```
 * `argos:decode/2`
 ```erlang
-argos:decode(binary() | list() | atom(), Options) -> term() | no_return() | {ok, Term} | {error, Reason}
+argos:decode(binary() | list() | atom(), Options) 
+   -> term() | no_return() | {ok, Term} | {error, Reason} | {error, Reason, Stack}
 ```
 * `argos:decode_file/1`
 * `argos:decode_file/2`
