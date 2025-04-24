@@ -64,10 +64,12 @@ Using option `{return, tuple}` let return :
       - `leftover` containing any unparsed data remaining as binary
       - `duration` containing duration in milliseconds
 - `{error, Atom, Map}` on error
-   - `Atom` is an error atom (POSIX error, or json library error)
+   - `Atom` is an error atom ([POSIX error](https://www.erlang.org/doc/apps/kernel/file.html#module-posix-error-codes), or [json library error](https://www.erlang.org/doc/apps/stdlib/json.html#decode/3-errors))
    - `Map` is a map with key atoms
       - `stack` containing stack context
       - Optionally `errmsg` containing a more precise error message (string)
+      - Optionally `bytes` containing invalid bytes for `invalid_byte` or `invalid_sequence` error atom
+
 
 ```erlang
 % Success
