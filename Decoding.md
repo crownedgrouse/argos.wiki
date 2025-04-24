@@ -23,7 +23,7 @@ Arity 2 functions accept a property list of `{key, Value}` tuples.
 **Key**          | **Value type**| **Value**                                        | **Comment**
 -----------------|---------------|--------------------------------------------------|---------------------------------
 `mode`           | `atom()`      | `otp`, `struct`, `proplist`, `map`, `record`     | Output mode. `otp` by default.
-`return`         | `atom()`      | `tuple`, `stack`                                 | Return mode.
+`return`         | `atom()`      | `tuple`                                          | Return mode.
 `to`             | `list()`      | Path to non existing or empty file               | Export Record definitions to file.
 `records`        | `[{atom(), [atom(), ...]},...]`  | `[{RecName, RecFields}, ...]` | (List of) Record definitions               
 `records`        | `[atom(), ...]` | Module name(s) where record(s) declared        | Extract record info from (list of) module (slower)
@@ -54,9 +54,17 @@ Note : As OTP `json` library require binary, atom or list will be converted firs
 ### `decode` functions
 By default, returns Erlang term on success, or throw `{error, Reason}` exception on error.
 
-Using option `{return, tuple}` let return `{ok, Term}` or `{error, Reason}`.
+Using option `{return, tuple}` let return : 
 
-Using option `{return, stack}` let return `{ok, Term}` or `{error, Reason, Stack}` (to be used for debugging purpose only).
+- `{ok, Term, Map}` on success
+   - `Map` is a map with key atoms
+      - `leftover` containing any unparsed data remaining as binary
+      - `duration` containing duration in milliseconds
+- `{error, Atom, Map}` on error
+   - `Atom` is an error atom (POSIX error, or json library error)
+   - `Map` is a map with key atoms
+      - `stack` containing stack context
+      - Optionally `errmsg` containing a more precise error message (string)
 
 ```erlang
 % Success
