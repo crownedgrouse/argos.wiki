@@ -33,6 +33,8 @@ Arity 2 functions accept a property list of `{key, Value}` tuples.
 When using `records`, argonaut modules are not created when a match is found between declaration and data. 
 When using `aliases` instead, the argonaut modules helpers will be created and can be dumped on disk also.
 
+*Note : Mode `map` with `{binary, kv}` is equivalent, but less efficient, to mode `otp` which should be preferred.*
+
 ## Data Input
 
 `argos:decode/x` functions can accept binary, string and even atom data to decode. 
