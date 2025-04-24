@@ -69,15 +69,21 @@ Using option `{return, tuple}` let return :
 ```erlang
 % Success
 1> argos:decode('{"ab": "cd"}').    
-[{<<"ab">>,<<"cd">>}]
+#{<<"ab">> => <<"cd">>}
 2> argos:decode('{"ab": "cd"}', [{return, tuple}]).
-{ok,[{<<"ab">>,<<"cd">>}]}
+{ok,#{<<"ab">> => <<"cd">>},
+    #{duration => 0.013,leftover => <<>>}}
+% TODO
 3> argos:decode('{"ab": "cd"}', [{return, tuple}, {mode, map}, {binary, k}]).
 {ok,#{<<"ab">> => "cd"}}
 4> argos:decode('{"ab": "cd"}', [{return, tuple}, {mode, map}, {binary, v}]).
 {ok,#{ab => <<"cd">>}}
 5> argos:decode('{"ab": "cd"}', [{return, tuple}, {mode, map}, {binary, kv}]).
 {ok,#{<<"ab">> => <<"cd">>}}
+
+6> argos:decode('{"ab": "cd"} blah', [{return, tuple}]).
+ok,#{<<"ab">> => <<"cd">>},
+    #{duration => 0.014,leftover => <<" blah">>}}
 
 ```
 ```erlang
