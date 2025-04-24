@@ -59,6 +59,7 @@ By default, returns Erlang term on success, or throw `{error, Reason}` exception
 Using option `{return, tuple}` let return : 
 
 - `{ok, Term, Map}` on success
+   - `Term` is the decoded JSON term
    - `Map` is a map with key atoms
       - `leftover` containing any unparsed data remaining as binary
       - `duration` containing duration in milliseconds
