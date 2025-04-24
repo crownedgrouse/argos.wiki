@@ -75,12 +75,14 @@ Using option `{return, tuple}` let return :
     #{duration => 0.013,leftover => <<>>}}
 % TODO
 3> argos:decode('{"ab": "cd"}', [{return, tuple}, {mode, map}, {binary, k}]).
-{ok,#{<<"ab">> => "cd"}}
+{ok,#{<<"ab">> => "cd"},
+    #{duration => 0.023,leftover => <<>>}}
 4> argos:decode('{"ab": "cd"}', [{return, tuple}, {mode, map}, {binary, v}]).
-{ok,#{ab => <<"cd">>}}
+{ok,#{"ab" => <<"cd">>},
+    #{duration => 0.019,leftover => <<>>}}
 5> argos:decode('{"ab": "cd"}', [{return, tuple}, {mode, map}, {binary, kv}]).
-{ok,#{<<"ab">> => <<"cd">>}}
-
+{ok,#{<<"ab">> => <<"cd">>},
+    #{duration => 0.017,leftover => <<>>}}
 6> argos:decode('{"ab": "cd"} blah', [{return, tuple}]).
 ok,#{<<"ab">> => <<"cd">>},
     #{duration => 0.014,leftover => <<" blah">>}}
