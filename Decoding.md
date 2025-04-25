@@ -97,13 +97,16 @@ ok,#{<<"ab">> => <<"cd">>},
     #{duration => 0.014,leftover => <<" blah">>}}
 
 ```
+
+Error returned are `json`,`argos` or POSIX errors(always an atom, with optional or possibly extra info in map)
+
 ```erlang
-% Error returned is `json` error
 1> json:decode(<<"{\"ab\": \"cd\"">>).
 ** exception error: unexpected_end
      in function  json:decode/1 (json.erl, line 888)
-2> jason:decode('{"ab": "cd"', [{return, tuple}]).
-{error,unexpected_end}
+2> argos:decode('{"ab": "cd"', [{return, tuple}]).
+{error,unexpected_end,
+       #{stack => [ ... ]}}
 ```
 ### `decode_file` functions
 
