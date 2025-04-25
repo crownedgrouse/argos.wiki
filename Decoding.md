@@ -41,7 +41,7 @@ When using `aliases` instead, the argonaut modules helpers will be created and c
 
 Tip : it is worth noting that using atom in Erlang shell is easier than using string or binary for character escaping . For your mental health, use atoms in the shell for short JSON statements ! 
 
-Note : As OTP `json` library require binary, atom or list will be converted first before anything done. 
+Note : As OTP `json` library require binary, atom or list will be converted first before anything done. If speed is your main requirement, use binaries to avoid overhead required for conversion.
 
 ```erlang
 1> argos:decode('["a","b\\""]').              % Atom (but limited to 255 characters !)
