@@ -22,15 +22,16 @@ Arity 2 functions accept a property list of `{key, Value}` tuples.
 
 **Key**          | **Value type**| **Value**                                        | **Comment**
 -----------------|---------------|--------------------------------------------------|---------------------------------
-`mode`           | `atom()`      | `otp`, `struct`, `proplist`, `map`, `record`     | Output mode. `otp` by default.
-`return`         | `atom()`      | `tuple`                                          | Return mode.
-`to`             | `list()`      | Path to non existing or empty file               | Export Record definitions to file.
-`records`        | `[{atom(), [atom(), ...]},...]`  | `[{RecName, RecFields}, ...]` | (List of) Record definitions               
-`records`        | `[atom(), ...]` | Module name(s) where record(s) declared        | Extract record info from (list of) module (slower)
-`binary`         | `atom()`      | `k`, `v`, `kv`                                   | Return respectively keys, values or both as binary, except mode `otp` or other contraints (see documentation)
+`aliases`        | See `records` | See `records`                                    | Same than `records` but (dumpable) argonaut modules will be created
+`kv`             | `atom()`      | `atom`, `string`, `binary`                       | How keys and values must be converted. Shortcut for `k`and `v` separated but identical declaration.
 `k`              |  `atom()`      | `atom`, `string`, `binary`                      | How keys must be converted (See default depending mode)
 `v`              |  `atom()`      | `atom`, `string`, `binary`                      | How values must be converted (if not an object). Apply to array content too. (See default depending mode)
-`aliases`        | See `records` | See `records`                                    | Same than `records` but (dumpable) argonaut modules will be created
+`mode`           | `atom()`      | `otp`, `struct`, `proplist`, `map`, `record`     | Output mode. `otp` by default.
+`records`        | `[{atom(), [atom(), ...]},...]`  | `[{RecName, RecFields}, ...]` | (List of) Record definitions               
+`records`        | `[atom(), ...]` | Module name(s) where record(s) declared        | Extract record info from (list of) module (slower)
+`return`         | `atom()`      | `tuple`                                          | Return mode.
+`to`             | `list()`      | Path to non existing or empty file               | Export Record definitions to file.
+`binary`         | `atom()`      | `k`, `v`, `kv`                                   | Return respectively keys, values or both as binary, except mode `otp` or other contraints (see documentation)
 
 When using `records`, argonaut modules are not created when a match is found between declaration and data. 
 When using `aliases` instead, the argonaut modules helpers will be created and can be dumped on disk also.
