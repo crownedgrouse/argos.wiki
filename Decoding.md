@@ -29,7 +29,7 @@ Arity 2 functions accept a property list of `{key, Value}` tuples.
 `records`        | `[atom(), ...]` | Module name(s) where record(s) declared        | Extract record info from (list of) module (slower)
 `binary`         | `atom()`      | `k`, `v`, `kv`                                   | Return respectively keys, values or both as binary, except mode `otp` or other contraints (see documentation)
 `k`              |  `atom()`      | `atom`, `string`, `binary`                      | How keys must be converted (See default depending mode)
-`v`              |  `atom()`      | `atom`, `string`, `binary`                      | How values must be converted (if not another object). Apply to array content too. (See default depending mode)
+`v`              |  `atom()`      | `atom`, `string`, `binary`                      | How values must be converted (if not an object). Apply to array content too. (See default depending mode)
 `aliases`        | See `records` | See `records`                                    | Same than `records` but (dumpable) argonaut modules will be created
 
 When using `records`, argonaut modules are not created when a match is found between declaration and data. 
