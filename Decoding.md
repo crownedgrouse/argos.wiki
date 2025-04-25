@@ -54,7 +54,7 @@ Note : As OTP `json` library require binary, atom or list will be converted firs
 
 ## Return value
 ### `decode` functions
-By default, returns Erlang term on success, or throw `{error, Reason}` exception on error.
+By default, returns Erlang term on success, or throw `Reason` exception on error (either atom or tuple).
 
 Using option `{return, tuple}` let return : 
 
