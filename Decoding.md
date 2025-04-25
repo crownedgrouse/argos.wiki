@@ -33,8 +33,9 @@ Arity 2 functions accept a property list of `{key, Value}` tuples.
 `to`             | `list()`      | Path to non existing or empty file               | Export Record definitions to file.
 `binary`         | `atom()`      | `k`, `v`, `kv`                                   | Return respectively keys, values or both as binary, except mode `otp` or other contraints (see documentation)
 
-When using `records`, argonaut modules are not created when a match is found between declaration and data. 
-When using `aliases` instead, the argonaut modules helpers will be created and can be dumped on disk also.
+When using `records`, argonaut modules are not created when a match is found between declaration and data, but only a record in ouput. 
+
+When using `argonauts` instead, the argonaut modules helpers will be created and can be dumped on disk also.
 
 *Note : Mode `map` with `{binary, kv}` is equivalent, but less efficient, to mode `otp` which should be preferred.*
 
