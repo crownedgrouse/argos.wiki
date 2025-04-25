@@ -97,8 +97,9 @@ ok,#{<<"ab">> => <<"cd">>},
     #{duration => 0.014,leftover => <<" blah">>}}
 
 ```
+### Errors 
 
-Error returned are `json`,`argos` or POSIX errors(always an atom, with optional or possibly extra info in map)
+Error code returned are `json`,`argos` or POSIX errors (always an atom, with optional or possibly extra info in map). (See error reference table).
 
 ```erlang
 1> json:decode(<<"{\"ab\": \"cd\"">>).
