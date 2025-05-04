@@ -51,5 +51,9 @@ Argonaut modules for such records are available in Erlang VM but are not dump-ab
 {'131402670',{'49933946',[],[],[],[],[],
                          {'111785629',[],[]},
                          []}}
-
+6> '49933946':fields().
+['ID','SortAs','GlossTerm','Acronym','Abbrev','GlossDef',
+ 'GlossSee']
+7> '49933946':size().
+8
 ```
