@@ -1,12 +1,12 @@
 # Maps
 
 ## Keys and values
-Keys are atoms. If key cannot be converted to atom, an error invalid_atom_key is raised.
+Keys are atoms. If key cannot be converted to atom, an error `invalid_atom_key` is raised.
 
-Values are strings by default but can be tuned with {v, ...}. If `kv` is used, only `v` part will be evaluated, and `k` part ignored.
+Values are strings by default but can be tuned with `{v, ...}`. If `kv` is used, only `v` part will be evaluated, and `k` part ignored.
 
 ## Decoding
-JSON decoding to Erlang map need the option {mode, map}.
+JSON decoding to Erlang map need the option `{mode, map}`, `{mode, maps}` or `{mode, m}`.
 
 ```erlang
 1> argos:decode_file("priv/ex1.json",[{mode, map}]).
