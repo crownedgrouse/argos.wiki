@@ -47,4 +47,9 @@ Argonaut modules for such records are available in Erlang VM but are not dump-ab
                                                 {'111785629',"A meta-markup language, used to create markup languages such as DocBook.",
                                                              ["GML","XML"]},
                                                 "markup"}}}}
+5> '131402670':new().
+{'131402670',{'49933946',[],[],[],[],[],
+                         {'111785629',[],[]},
+                         []}}
+
 ```
