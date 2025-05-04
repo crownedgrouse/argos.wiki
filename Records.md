@@ -7,8 +7,12 @@ Values are strings by default but can be tuned with `{v, ...}`. If `{kv, ...}` i
 
 ## Decoding
 
+By default, unless `records` or `argonauts` option, record names are a hash (see ...).
+
+Argonaut modules for such records are available in Erlang VM but are not dump-able.
+
 ```erlang
-1> argos:decode_file("priv/ex1.json",[{mode, record}]).
+1> A = argos:decode_file("priv/ex1.json",[{mode, record}]).
 {'22207878',{'34707836',"example glossary",
                         {'6257036',"S",
                                    {'131402670',{'49933946',"SGML","SGML",
@@ -17,4 +21,30 @@ Values are strings by default but can be tuned with `{v, ...}`. If `{kv, ...}` i
                                                             {'111785629',"A meta-markup language, used to create markup languages such as DocBook.",
                                                                          ["GML","XML"]},
                                                             "markup"}}}}}
+2> '22207878':def().
+"-record('22207878', {glossary  = '34707836':new()  :: '34707836':'34707836'()})."
+3> '22207878':module_info().
+[{module,'22207878'},
+ {exports,[{new,0},
+           {fields,0},
+           {size,0},
+           {def,0},
+           {glossary,1},
+           {glossary,2},
+           {module_info,0},
+           {module_info,1}]},
+ {attributes,[{vsn,[141951163957686635262459506369861876215]},
+              {argos,[argonaut]}]},
+ {compile,[{version,"8.6"},{options,[debug_info]}]},
+ {md5,<<106,202,204,187,38,62,126,198,11,153,86,217,216,
+        221,121,247>>}]
+4> '22207878':glossary(A).
+{'34707836',"example glossary",
+            {'6257036',"S",
+                       {'131402670',{'49933946',"SGML","SGML",
+                                                "Standard Generalized Markup Language","SGML",
+                                                "ISO 8879:1986",
+                                                {'111785629',"A meta-markup language, used to create markup languages such as DocBook.",
+                                                             ["GML","XML"]},
+                                                "markup"}}}}
 ```
