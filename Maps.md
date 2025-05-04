@@ -8,6 +8,7 @@ Values are strings by default but can be tuned with {v, ...}. If `kv` is used, o
 ## Decoding
 JSON decoding to Erlang map need the option {mode, map}.
 
+```erlang
 1> argos:decode_file("priv/ex1.json",[{mode, map}]).
 #{glossary =>
       #{title => "example glossary",
@@ -23,3 +24,4 @@ JSON decoding to Erlang map need the option {mode, map}.
                                     "A meta-markup language, used to create markup languages such as DocBook.",
                                 'GlossSeeAlso' => ["GML","XML"]},
                           'GlossSee' => "markup"}}}}}
+```
