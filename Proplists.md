@@ -7,7 +7,7 @@ Values are strings by default but can be tuned with `{v, ...}`. If `kv` is used,
 
 ## Decoding
 
-JSON decoding to Erlang proplists need the option `{mode, proplist}`, or `{mode, proplists}` .
+JSON decoding to Erlang proplists need the option `{mode, proplist}`, `{mode, proplists}` or `{mode, p}` .
 
 ```erlang
 1> argos:decode_file("priv/ex1.json",[{mode, proplist}]).
