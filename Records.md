@@ -7,6 +7,8 @@ Values are strings by default but can be tuned with `{v, ...}`. If `{kv, ...}` i
 
 ## Decoding
 
+### Basic decoding
+
 By default, unless `records` or `argonauts` option, record names are a hash (see ...).
 
 Argonaut modules for such anonymous records are immediately available in Erlang VM after parsing, but are not dump-able.
@@ -99,5 +101,49 @@ Those modules export three kinds of functions :
                                                             {'111785629',"A meta-markup language, used to create markup languages such as DocBook.",
                                                                          ["GML","XML"]},
                                                             "markup"}}}}}
+
+```
+
+### Using record definition helper
+
+Same example than before, but helped by loading a record definition in the shell.
+
+This is achieved by asking `argos` to dump record definitions in a file with option `{to, ...}`.
+
+```erlang
+1> A = argos:decode_file("priv/ex1.json",[{mode, record},{to,"/tmp/records.hrl"}]).
+{'22207878',
+    {'34707836',"example glossary",
+        {'6257036',"S",
+            {'131402670',
+                {'49933946',"SGML","SGML",
+                    "Standard Generalized Markup Language","SGML",
+                    "ISO 8879:1986",
+                    {'111785629',
+                        "A meta-markup language, used to create markup languages such as DocBook.",
+                        ["GML","XML"]},
+                    "markup"}}}}}
+2> rr("/tmp/records.hrl").
+['111785629','131402670','22207878','34707836','49933946',
+ '6257036']
+3> A#'22207878'.glossary#'34707836'{title = "a new example" }.
+#'34707836'{
+    title = "a new example",
+    'GlossDiv' =
+        #'6257036'{
+            title = "S",
+            'GlossList' =
+                #'131402670'{
+                    'GlossEntry' =
+                        #'49933946'{
+                            'ID' = "SGML",'SortAs' = "SGML",
+                            'GlossTerm' = "Standard Generalized Markup Language",
+                            'Acronym' = "SGML",'Abbrev' = "ISO 8879:1986",
+                            'GlossDef' =
+                                #'111785629'{
+                                    para =
+                                        "A meta-markup language, used to create markup languages such as DocBook.",
+                                    'GlossSeeAlso' = ["GML","XML"]},
+                            'GlossSee' = "markup"}}}}
 
 ```
