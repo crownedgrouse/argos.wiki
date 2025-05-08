@@ -184,6 +184,10 @@ Below we rename records with simpler names.
 -record('A', {glossary  = 'B':new()  :: 'B':'B'()}).
 ```
 
+In the Erlang shell, you can cut and paste those record definitions (do not use legacy `rr/1` for now, see this [bug](https://github.com/erlang/otp/issues/9816). 
+
+Then create a module with abstract code ( ` c(mymodule, [debug_info]). ` ) and pass this module name to `argos`.
+
 ```erlang
 1>-record('F', {para  = []  :: list(), 'GlossSeeAlso'  = []  :: list()}).
 ok
@@ -209,7 +213,7 @@ Recompiling /tmp/mymodule.erl
 % *** skipping unused records warning ***
 
 {ok,mymodule}
-8> argos:decode_file("priv/ex1.json", [{mode, record}, {records, [mymodule]}]).
+8> Z = argos:decode_file("priv/ex1.json", [{mode, record}, {records, [mymodule]}]).
 #'A'{glossary = #'B'{title = "example glossary",
                      'GlossDiv' = #'C'{title = "S",
                                        'GlossList' = #'D'{'GlossEntry' = #'E'{'ID' = "SGML",
@@ -219,6 +223,15 @@ Recompiling /tmp/mymodule.erl
                                                                               'GlossDef' = #'F'{para = "A meta-markup language, used to create markup languages such as DocBook.",
                                                                                                 'GlossSeeAlso' = ["GML","XML"]},
                                                                               'GlossSee' = "markup"}}}}}
-
+9> Z#'A'.glossary#'B'{title = "a new example"}.
+#'B'{title = "a new example",
+     'GlossDiv' = #'C'{title = "S",
+                       'GlossList' = #'D'{'GlossEntry' = #'E'{'ID' = "SGML",
+                                                              'SortAs' = "SGML",
+                                                              'GlossTerm' = "Standard Generalized Markup Language",
+                                                              'Acronym' = "SGML",'Abbrev' = "ISO 8879:1986",
+                                                              'GlossDef' = #'F'{para = "A meta-markup language, used to create markup languages such as DocBook.",
+                                                                                'GlossSeeAlso' = ["GML","XML"]},
+                                                              'GlossSee' = "markup"}}}}
 
 ```
