@@ -72,4 +72,32 @@ Those modules export three kinds of functions :
  'GlossSee']
 7> '49933946':size().
 8
+8> B = '22207878':glossary(A).    % Get content of field 'glossary' in record A
+{'34707836',"example glossary",
+            {'6257036',"S",
+                       {'131402670',{'49933946',"SGML","SGML",
+                                                "Standard Generalized Markup Language","SGML",
+                                                "ISO 8879:1986",
+                                                {'111785629',"A meta-markup language, used to create markup languages such as DocBook.",
+                                                             ["GML","XML"]},
+                                                "markup"}}}}
+9> C = '34707836':title(B, "a new example").  % Update a new title field from B content
+{'34707836',"a new example",
+            {'6257036',"S",
+                       {'131402670',{'49933946',"SGML","SGML",
+                                                "Standard Generalized Markup Language","SGML",
+                                                "ISO 8879:1986",
+                                                {'111785629',"A meta-markup language, used to create markup languages such as DocBook.",
+                                                             ["GML","XML"]},
+                                                "markup"}}}}
+10> '22207878':glossary(A,C).  % update content of A and return a new record
+{'22207878',{'34707836',"a new example",
+                        {'6257036',"S",
+                                   {'131402670',{'49933946',"SGML","SGML",
+                                                            "Standard Generalized Markup Language","SGML",
+                                                            "ISO 8879:1986",
+                                                            {'111785629',"A meta-markup language, used to create markup languages such as DocBook.",
+                                                                         ["GML","XML"]},
+                                                            "markup"}}}}}
+
 ```
