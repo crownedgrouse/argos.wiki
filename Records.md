@@ -177,7 +177,7 @@ Below we rename records with simpler names, and set a default title to "brand ne
 
 ```erlang
 -record('F', {para  = []  :: list(), 'GlossSeeAlso'  = []  :: list()}).
--record('E', {'ID'  = []  :: list(), 'SortAs'  = []  :: list(), 'GlossTerm'  = []  :: list(), 'Acronym'  = []  :: list(), 'Abbrev'  = []  :: list(), 'GlossDef'  = 'f':new()  :: 'F':'F'(), 'GlossSee'  = []  :: list()}).
+-record('E', {'ID'  = []  :: list(), 'SortAs'  = []  :: list(), 'GlossTerm'  = []  :: list(), 'Acronym'  = []  :: list(), 'Abbrev'  = []  :: list(), 'GlossDef'  = 'F':new()  :: 'F':'F'(), 'GlossSee'  = []  :: list()}).
 -record('D', {'GlossEntry'  = 'E':new()  :: 'E':'E'()}).
 -record('C', {title  = []  :: list(), 'GlossList'  = 'D':new()  :: 'D':'D'()}).
 -record('B', {title  = "brand new example"  :: list(), 'GlossDiv'  = 'C':new()  :: 'C':'C'()}).
