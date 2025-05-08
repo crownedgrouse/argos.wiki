@@ -25,7 +25,7 @@ Those modules export three kinds of functions :
 * Arity 2 functions : 
    * For each field of record, an arity 2 function is exported to set a value of field by giving a valid record in the context, and a valid value. If type is invalid (including if a record is expected) the function will fail. An update value is returned on success.
 
-**Important: as `module_info/0` and `module_info/1` are automatically exported by Erlang module, record fields cannot use this reserved word.**
+**Important**: as `module_info/0` and `module_info/1` are automatically exported by Erlang module, record fields cannot use this reserved word.
 
 ```erlang
 1> A = argos:decode_file("priv/ex1.json",[{mode, record}]).
