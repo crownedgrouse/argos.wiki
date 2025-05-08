@@ -173,13 +173,52 @@ Once a .hrl file written to disk, you can easily use it for your own :
 - modify it to set your own default values (default are : string = "", integer = 0, float = 0.0 and literal = null)
 - give a more human readable name to record instead of hash atoms.
 
-Below we rename records with simpler names, and set a default title to "brand new example".
+Below we rename records with simpler names.
 
 ```erlang
 -record('F', {para  = []  :: list(), 'GlossSeeAlso'  = []  :: list()}).
 -record('E', {'ID'  = []  :: list(), 'SortAs'  = []  :: list(), 'GlossTerm'  = []  :: list(), 'Acronym'  = []  :: list(), 'Abbrev'  = []  :: list(), 'GlossDef'  = 'F':new()  :: 'F':'F'(), 'GlossSee'  = []  :: list()}).
 -record('D', {'GlossEntry'  = 'E':new()  :: 'E':'E'()}).
 -record('C', {title  = []  :: list(), 'GlossList'  = 'D':new()  :: 'D':'D'()}).
--record('B', {title  = "brand new example"  :: list(), 'GlossDiv'  = 'C':new()  :: 'C':'C'()}).
+-record('B', {title  = []  :: list(), 'GlossDiv'  = 'C':new()  :: 'C':'C'()}).
 -record('A', {glossary  = 'B':new()  :: 'B':'B'()}).
+```
+
+```erlang
+1>-record('F', {para  = []  :: list(), 'GlossSeeAlso'  = []  :: list()}).
+ok
+16> -record('E', {'ID'  = []  :: list(), 'SortAs'  = []  :: list(), 'GlossTerm'  = []  :: list(), 'Acronym'  = []  :: list(), 'Abbrev'  = []  :: list(), 'GlossDef'  = 'F':new()  :: 'F':'F'(), 'GlossSee'  = []  :: list()}).
+ok
+2> -record('D', {'GlossEntry'  = 'E':new()  :: 'E':'E'()}).
+ok
+3> -record('C', {title  = []  :: list(), 'GlossList'  = 'D':new()  :: 'D':'D'()}).
+ok
+4> -record('B', {title  = []  :: list(), 'GlossDiv'  = 'C':new()  :: 'C':'C'()}).
+ok
+5> -record('A', {glossary  = 'B':new()  :: 'B':'B'()}).
+ok
+6> save_module("/tmp/mymodule.erl").
+File exists, do you want to overwrite it? (y/N)
+y
+% *** skipping unused records warning ***
+
+{ok,mymodule}
+7> c(mymodule, [debug_info]).
+Recompiling /tmp/mymodule.erl
+
+% *** skipping unused records warning ***
+
+{ok,mymodule}
+8> argos:decode_file("priv/ex1.json", [{mode, record}, {records, [mymodule]}]).
+#'A'{glossary = #'B'{title = "example glossary",
+                     'GlossDiv' = #'C'{title = "S",
+                                       'GlossList' = #'D'{'GlossEntry' = #'E'{'ID' = "SGML",
+                                                                              'SortAs' = "SGML",
+                                                                              'GlossTerm' = "Standard Generalized Markup Language",
+                                                                              'Acronym' = "SGML",'Abbrev' = "ISO 8879:1986",
+                                                                              'GlossDef' = #'F'{para = "A meta-markup language, used to create markup languages such as DocBook.",
+                                                                                                'GlossSeeAlso' = ["GML","XML"]},
+                                                                              'GlossSee' = "markup"}}}}}
+
+
 ```
