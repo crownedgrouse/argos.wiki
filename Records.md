@@ -158,3 +158,9 @@ $ cat /tmp/records.hrl
 -record('34707836', {title  = []  :: list(), 'GlossDiv'  = '6257036':new()  :: '6257036':'6257036'()}).
 -record('22207878', {glossary  = '34707836':new()  :: '34707836':'34707836'()}).
 ```
+**Note : Since OTP26, record definition in shell can use Erlang code syntax, and therefore copy/paste file content works either.**
+
+```shell
+1> -record('111785629', {para  = []  :: list(), 'GlossSeeAlso'  = []  :: list()}).
+ok
+``
