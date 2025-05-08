@@ -172,3 +172,14 @@ Once a .hrl file written to disk, you can easily use it for your own :
 - include it in your own modules' code
 - modify it to set your own default values (default are : string = "", integer = 0, float = 0.0 and literal = null)
 - give a more human readable name to record instead of hash atoms.
+
+Below we rename records with simpler names, and set a default title to "brand new example".
+
+```erlang
+-record('F', {para  = []  :: list(), 'GlossSeeAlso'  = []  :: list()}).
+-record('E', {'ID'  = []  :: list(), 'SortAs'  = []  :: list(), 'GlossTerm'  = []  :: list(), 'Acronym'  = []  :: list(), 'Abbrev'  = []  :: list(), 'GlossDef'  = 'f':new()  :: 'F':'F'(), 'GlossSee'  = []  :: list()}).
+-record('D', {'GlossEntry'  = 'E':new()  :: 'E':'E'()}).
+-record('C', {title  = []  :: list(), 'GlossList'  = 'D':new()  :: 'D':'D'()}).
+-record('B', {title  = "brand new example"  :: list(), 'GlossDiv'  = 'C':new()  :: 'C':'C'()}).
+-record('A', {glossary  = 'B':new()  :: 'B':'B'()}).
+```
