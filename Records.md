@@ -163,4 +163,12 @@ $ cat /tmp/records.hrl
 ```shell
 1> -record('111785629', {para  = []  :: list(), 'GlossSeeAlso'  = []  :: list()}).
 ok
-``
+```
+
+### Customizing record definitions
+
+Once a .hrl file written to disk, you can easily use it for your own :
+
+- include it in your own modules' code
+- modify it to set your own default values (default are : string = "", integer = 0, float = 0.0 and literal = null)
+- give a more human readable name to record instead of hash atoms.
