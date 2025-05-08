@@ -14,16 +14,16 @@ Argonaut modules for such anonymous records are immediately available in Erlang 
 Those modules export three kinds of functions : 
 
 * Arity 0 functions : 
-   * new : instanciate a new record with default values from types, including any nested ones.
-   * fields : give an atom list of records field names.
-   * size : size of record.
-   * def : definition of record as a string. This string is a valid definition in a Erlang code.
+   * `new` : instantiate a new record with default values from expected types, including any deeply nested records.
+   * `fields` : give an atom list of records field names.
+   * `size` : size of record.
+   * `def` : definition of record as a string. This string is a valid definition in a Erlang code.
 
 * Arity 1 functions : 
    * For each field of record, an arity 1 function is exported to get content of field by giving a valid record in the context.
 
 * Arity 2 functions : 
-   * For each field of record, an arity 2 function is exported to set a value of field by giving a valid record in the context, and a valid value. If type is invalid (including if a record is expected) the function will fail. 
+   * For each field of record, an arity 2 function is exported to set a value of field by giving a valid record in the context, and a valid value. If type is invalid (including if a record is expected) the function will fail. An update value is returned on success.
 
 **Important: as `module_info/0` and `module_info/1` are automatically exported by Erlang module, record fields cannot use this reserved word.**
 
