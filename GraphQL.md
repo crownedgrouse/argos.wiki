@@ -59,6 +59,6 @@ type _55143079 {
 type _126911936 {
  glossary: _55143079
 }
-
-
 ```
+
+Note that if object contains a field `id`, `ID` or `Id` a type `Query` is automatically declared.
