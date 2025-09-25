@@ -26,7 +26,7 @@ Arity 2 functions accept a property list of `{key, Value}` tuples.
 `kv`             | `atom()`      | `atom`, `string`, `binary`                       | How keys and values must be converted. Shortcut for `k`and `v` separated but identical declaration.
 `k`              |  `atom()`      | `atom`, `string`, `binary`                      | How keys must be converted (See default depending mode)
 `v`              |  `atom()`      | `atom`, `string`, `binary`                      | How values must be converted (if not an object). Apply to array content too. (See default depending mode)
-`mode`           | `atom()`      | `otp`, `struct`, `proplist`, `map`, `record`     | Output mode. `otp` by default.
+`mode`           | `atom()`      | `otp`, `struct`, `proplist`, `map`, `record`, `graphql`    | Output mode. `otp` by default.
 `records`        | `[{atom(), [atom(), ...]},...]`  | `[{RecName, RecFields}, ...]` | (List of) Record definitions               
 `records`        | `[atom(), ...]` | Module name(s) where record(s) declared        | Extract record info from (list of) module (slower)
 `return`         | `atom()`      | `tuple`                                          | Return mode.
