@@ -2,6 +2,8 @@
 
 ## Extract types definition to a file
 
+This is done by giving a JSON sample, a mode `graphql` and a target `to` to an empty or non already existing file.
+
 ```erlang
 1> argos:decode_file("priv/ex1.json",[{mode, graphql},{to,"/tmp/records.gql"}]).
 {'126911936',
