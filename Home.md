@@ -14,6 +14,7 @@ you ad-hoc modules to handle records. Even with deeply nested JSON objects.
 * Float are converted with automatic precision without need to set a precision depth.
 * [Pretty printing](https://github.com/crownedgrouse/jason/wiki/Pretty-printing) JSON in several indentation format is another rare feature that `argos` gives you, among others.
 * Only very few options to be user friendly.
+* `argos` allow to do GraphQL queries
 
 Some important things are to be known before using `argos`. Please read carefully below chapters.
 
@@ -27,6 +28,7 @@ Mode is an atom among `otp`, `struct`, `map`, `proplist` and `record` to be pass
 - `map` : Decode JSON as maps.
 - `proplist` : Decode JSON as proplist.
 - `record` :  Decode JSON as records.
+- `graphql` : Decode JSON as records for GraphQL use.
 
 ## Keys and values handling
 
