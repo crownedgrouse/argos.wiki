@@ -20,6 +20,7 @@ Those modules export three kinds of functions :
    * `fields` : give an atom list of records field names.
    * `size` : size of record.
    * `def` : definition of record as a string. This string is a valid definition in a Erlang code.
+   * `schema` : definition in GraphQL syntax. 
 
 * Arity 1 functions : 
    * For each field of record, an arity 1 function is exported to get content of field by giving a valid record in the context.
