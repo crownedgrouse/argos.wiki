@@ -5,14 +5,14 @@
 
 On contrary to its deprecated predecessor `jason` (in addition to be confusing with Elixir eponym library), `argos` do not implement any JSON parser and use the `json` library supplied by `Erlang/OTP` since 27.0.
 
-* `argos`'s bias is to be able to [encode and decode records at runtime](https://github.com/crownedgrouse/jason/wiki/Records),
+* `argos`'s bias is to be able to [encode and decode records at runtime](https://github.com/crownedgrouse/argos/wiki/Records),
 without any code manipulation at compile time.
 This make `argos` easy to use, with a minimal footprint in your own source code.
-* `argos` let you easily convert [JSON object to record specification](https://github.com/crownedgrouse/jason/wiki/Examples#convert-json-object-to-record-specification), and create for
+* `argos` let you easily convert [JSON object to record specification](https://github.com/crownedgrouse/argos/wiki/Examples#convert-json-object-to-record-specification), and create for
 you ad-hoc modules to handle records. Even with deeply nested JSON objects.
-* `argos` allow you to use [JSON to records translation when source is not stable](https://github.com/crownedgrouse/jason/wiki/Examples#json-to-records-translation-when-source-is-not-stable) and JSON object can change without any warning. This is particularly interesting when JSON source is coming from third party.
+* `argos` allow you to use [JSON to records translation when source is not stable](https://github.com/crownedgrouse/argos/wiki/Examples#json-to-records-translation-when-source-is-not-stable) and JSON object can change without any warning. This is particularly interesting when JSON source is coming from third party.
 * Float are converted with automatic precision without need to set a precision depth.
-* [Pretty printing](https://github.com/crownedgrouse/jason/wiki/Pretty-printing) JSON in several indentation format is another rare feature that `argos` gives you, among others.
+* [Pretty printing](https://github.com/crownedgrouse/argos/wiki/Pretty-printing) JSON in several indentation format is another rare feature that `argos` gives you, among others.
 * Only very few options to be user friendly.
 * `argos` allow to do GraphQL queries
 
