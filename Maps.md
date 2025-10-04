@@ -1,11 +1,9 @@
 # Maps
 
 ## Keys and values
-Keys are atoms by default, but can be tuned with `{k, ...}`. If key cannot be converted to atom, an error `invalid_atom_key` is raised.
+Keys are atoms by default, but can be tuned with `{binary, ...}`. If key cannot be converted to atom, an error `invalid_atom_key` is raised.
 
-Values are strings by default but can be tuned with `{v, ...}`.
-
-Both can be tuned with `{kv, ...}`.
+Values are strings by default but can be tuned with `{binary, ...}` too.
 
 ## Decoding
 JSON decoding to Erlang map need the option `{mode, map}`, `{mode, maps}` or `{mode, m}`.
