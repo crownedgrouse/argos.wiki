@@ -1,5 +1,8 @@
 # GraphQL
 
+`{mode, graphql}` will generate records and argonaut modules, but for [GraphQL](https://graphql.org/learn/) usage.
+
+
 ## Extract types definition to a file
 
 This is done by giving a JSON sample, a mode `graphql` and a target `to` to an empty or non already existing file.
