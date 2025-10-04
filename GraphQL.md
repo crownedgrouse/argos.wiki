@@ -22,6 +22,7 @@ This is done by giving a JSON sample, a mode `graphql` and a target `to` to an e
                     <<"markup">>}}}}}
 
 ```
+Contrary to `{mode, records}`, schema will be generated in GraphQL syntax instead of Erlang records syntax.
 
 ```bash
 $> cat /tmp/records.gql 
