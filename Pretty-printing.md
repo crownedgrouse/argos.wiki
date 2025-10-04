@@ -1,4 +1,5 @@
-# Pretty printing
+# [WIP] Pretty printing
+
 `argos:pp/1` use default options.
 ```erlang
 argos:pp(Json) -> string() | no_return()
