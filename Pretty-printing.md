@@ -25,7 +25,6 @@ unknow_style
 {
    "menu": {
       "id": "file",
-      "value": "File",
       "popup": {
          "menuitem": [
             {
@@ -41,7 +40,8 @@ unknow_style
                "onclick": "CloseDoc()"
             }
          ]
-      }
+      },
+      "value": "File"
    }
 }
 ```
